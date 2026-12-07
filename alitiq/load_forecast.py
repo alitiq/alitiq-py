@@ -67,7 +67,7 @@ class alitiqLoadAPI(alitiqAPIBase):
             StringIO(
                 self._request(
                     "GET",
-                    "measurement/inspect/",
+                    "measurement/inspect",
                     params={
                         "location_id": location_id,
                         "response_format": "json",
@@ -107,7 +107,7 @@ class alitiqLoadAPI(alitiqAPIBase):
             raise ValueError(f"Validation failed for input data: {e}")
 
         return self._request(
-            "POST", "measurement/add/", data=json.dumps(validated_data)
+            "POST", "measurement/add", data=json.dumps(validated_data)
         )
 
     def get_forecast(
@@ -225,7 +225,7 @@ class alitiqLoadAPI(alitiqAPIBase):
             raise ValueError(f"Validation failed for input data: {e}")
         response = None
         for location in validated_data:
-            response = self._request("POST", "location/add", data=json.dumps(location))
+            response = self._request("POST", "location/add/", data=json.dumps(location))
         return response
 
     def delete_location(self, location_id: str) -> str:
